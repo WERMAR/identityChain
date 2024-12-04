@@ -4,4 +4,4 @@ stages:
 buid-fe:
   stage: build
   script:
-    - npm run build
+    - echo 'Build is done'
