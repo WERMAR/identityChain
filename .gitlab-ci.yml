@@ -1,0 +1,7 @@
+stages:
+  - build
+
+buid-fe:
+  stage: build
+  script:
+    - echo 'Build is done'
