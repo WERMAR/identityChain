@@ -20,7 +20,7 @@ export class RegistrationComponent {
     currentUser: User | undefined;
 
     password: string = '';
-    confirmPassword: string = '';
+    confirmpassword: string = '';
     errorMessage: string = '';
 
     constructor(private readonly userService: UserService) {
@@ -31,7 +31,7 @@ export class RegistrationComponent {
     }
 
     onRegisterUser() {
-        if (this.password !== this.confirmPassword) {
+        if (this.password !== this.confirmpassword) {
             this.errorMessage = 'Die Passwörter stimmen nicht überein!';
           } else {
             this.errorMessage = '';
