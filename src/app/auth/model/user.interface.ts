@@ -1,7 +1,5 @@
 export interface User {
-    firstname: string;
-    lastname: string;
-    email: string;
+    wallet: string;
     password: string;
-    username: string;
+    confirmpassword: string;
 }

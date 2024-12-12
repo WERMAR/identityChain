@@ -19,26 +19,32 @@ export class RegistrationComponent {
     registrationForm: FormGroup;
     currentUser: User | undefined;
 
+    password: string = '';
+    confirmPassword: string = '';
+    errorMessage: string = '';
+
     constructor(private readonly userService: UserService) {
         this.registrationForm = new FormGroup({
-            firstname: new FormControl(null, [Validators.required]),
-            lastname: new FormControl(null, [Validators.required]),
-            username: new FormControl(null, [Validators.required, Validators.min(6)]),
-            mail: new FormControl(null, [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")]),
             password: new FormControl(null, [Validators.required, Validators.min(8)]),
+            confirmpassword: new FormControl(null, [Validators.required, Validators.min(8)])
         })
     }
 
     onRegisterUser() {
-        this.currentUser = {
-            firstname: this.registrationForm.controls['firstname'].value,
-            lastname: this.registrationForm.controls['lastname'].value,
-            password: this.registrationForm.controls['password'].value,
-            username: this.registrationForm.controls['username'].value,
-            email: this.registrationForm.controls['mail'].value,
-        }
-
+        if (this.password !== this.confirmPassword) {
+            this.errorMessage = 'Die Passwörter stimmen nicht überein!';
+          } else {
+            this.errorMessage = '';
+            alert('Passwörter stimmen überein!');
+            // Hier können Sie die Logik für die Registrierung oder das Absenden des Formulars hinzufügen.
+          
+            this.currentUser = {
+                wallet: this.registrationForm.controls['wallet'].value,
+                password: this.registrationForm.controls['password'].value,
+                confirmpassword: this.registrationForm.controls['confirmpassword'].value,
+            }       
         this.userService.setCurrentUser(this.currentUser);
+        }
     }
 
 }

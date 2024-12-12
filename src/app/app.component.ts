@@ -11,5 +11,6 @@ import {AuthComponent} from "./auth/view/auth/auth.component";
   styleUrl: './app.component.css'
 })
 export class AppComponent {
+  title = 'identityFE';
 
 }

@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-6">
-        <img ngSrc="../../../../assets/thwslogo.png" alt="Logo" width="640" height="358">
+        <img ngSrc="assets/newlogo.webp" alt="Logo" width="640" height="640">
     </div>
     <div class="col-6 pt-6 pb-6 p-6">
         <div class="row justify-content-center">
@@ -9,26 +9,8 @@
         <form [formGroup]="registrationForm">
             <div class="row">
                 <mat-form-field class="col">
-                    <mat-label>Firstname</mat-label>
-                    <input matInput placeholder="Max" formControlName="firstname">
-                </mat-form-field>
-            </div>
-            <div class="row">
-                <mat-form-field class="col">
-                    <mat-label>Lastname</mat-label>
-                    <input matInput placeholder="Mustermann" formControlName="lastname">
-                </mat-form-field>
-            </div>
-            <div class="row">
-                <mat-form-field class="col">
-                    <mat-label>Username</mat-label>
-                    <input matInput placeholder="haesschen999" formControlName="username">
-                </mat-form-field>
-            </div>
-            <div class="row">
-                <mat-form-field class="col">
-                    <mat-label>Mail</mat-label>
-                    <input matInput placeholder="max.mustermann@test.de" formControlName="mail">
+                    <mat-label>Wallet / Account</mat-label>
+                    <input matInput formControlName="wallet">
                 </mat-form-field>
             </div>
             <div class="row">
@@ -37,9 +19,15 @@
                     <input type="password" matInput placeholder="123456!" formControlName="password">
                 </mat-form-field>
             </div>
+            <div class="row">
+                <mat-form-field class="col">
+                    <mat-label>Confirm Password</mat-label>
+                    <input type="password" matInput placeholder="123456!" formControlName="confirmpassword" required>
+                </mat-form-field>
+            </div>
 
             <div class="row">
-                <button class="col" mat-flat-button (click)="onRegisterUser()" [disabled]="!this.registrationForm.valid">Basic</button>
+                <button class="col" mat-flat-button (click)="onRegisterUser()" [disabled]="!this.registrationForm.valid">Create Wallet</button>
             </div>
         </form>
     </div>
