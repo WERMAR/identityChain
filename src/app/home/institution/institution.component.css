@@ -7,7 +7,7 @@
     height: 220px; /* Setze die gewünschte Höhe */
   }
 
-button {
+.btn {
     align-items: center;
     appearance: none;
     background-color: #00dddd;
