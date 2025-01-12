@@ -1,0 +1,7 @@
+<div class="metamask-container">
+    <img src="assets/metamasklogo.png" alt="MetaMask Logo" class="metamasklogo">
+    <button (click)="connectMetaMask()">Connect to MetaMask</button>
+    <p *ngIf="connectedAccount" class="account-info">
+      Verbunden mit: {{ connectedAccount }}
+    </p>
+  </div>
