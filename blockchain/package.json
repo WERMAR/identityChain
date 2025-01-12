@@ -1,0 +1,12 @@
+{
+	"name": "hardhat-project",
+	"devDependencies": {
+		"@nomicfoundation/hardhat-toolbox": "^5.0.0",
+		"hardhat": "^2.22.15"
+	},
+	"scripts": {
+		"chain": "npx hardhat node --hostname 0.0.0.0",
+		"contract": "npx hardhat ignition deploy ./ignition/modules/IdentityChain.ts --network localhost",
+		"test": "npx hardhat test"
+	}
+}
