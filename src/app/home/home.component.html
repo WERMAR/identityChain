@@ -1,5 +1,16 @@
+<div class="logout-container">
+    <button mat-fab (click)="onLogout()">
+        <mat-icon>power_off</mat-icon>
+    </button>
+</div>
 <mat-tab-group>
-    <mat-tab label="Institution"><app-institution></app-institution></mat-tab>
-    <mat-tab label="Bewerber/Bürger"><app-applicant></app-applicant></mat-tab>
-    <mat-tab label="Unternehmen"><app-company></app-company></mat-tab>
+    <mat-tab label="Institution">
+        <app-institution></app-institution>
+    </mat-tab>
+    <mat-tab label="Bewerber/Bürger">
+        <app-applicant></app-applicant>
+    </mat-tab>
+    <mat-tab label="Unternehmen">
+        <app-company></app-company>
+    </mat-tab>
 </mat-tab-group>

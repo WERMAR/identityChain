@@ -1,0 +1,78 @@
+<div class="row p-3 h-100">
+    <div class="col-4">
+        <!-- Formular -->
+        <h2>Zertifikat erstellen</h2>
+        <form [formGroup]="form">
+            <!-- Titel -->
+            <div class="row">
+
+
+                <mat-form-field appearance="fill">
+                    <mat-label>Titel</mat-label>
+                    <input
+                            matInput
+                            placeholder="Titel des Zertifikats"
+                            name="title"
+                            formControlName="title"
+                            required
+                    />
+                </mat-form-field>
+
+            </div>
+            <div class="row">
+
+                <!-- Empfängeradresse -->
+                <mat-form-field appearance="fill">
+                    <mat-label>Empfänger-Adresse</mat-label>
+                    <input
+                            matInput
+                            placeholder="0x..."
+                            name="receiverAddress"
+                            formControlName="receiverAddress"
+                            required
+                    />
+                </mat-form-field>
+            </div>
+            <div class="row">
+
+                <!-- Dokument-URL -->
+                <mat-form-field appearance="fill" class="form-field">
+                    <mat-label>Dokument URL</mat-label>
+                    <input
+                            matInput
+                            placeholder="https://example.com/document.pdf"
+                            name="documentUrl"
+                            formControlName="documentUrl"
+                            required
+                    />
+                </mat-form-field>
+            </div>
+            <div class="row">
+
+                <!-- Erstellen-Button -->
+                <button
+                        mat-fab
+                        class="w-100"
+                        color="primary"
+                        (click)="onCreateCertificate()"
+                        [disabled]="!form.valid"
+                >
+                    Zertifikat erstellen
+                </button>
+            </div>
+        </form>
+    </div>
+    <div class="col-8">
+        <!-- Vorschau -->
+        <h3>Dokument Vorschau</h3>
+        @if (form.controls['documentUrl'].value) {
+            <iframe
+                    class="w-100 h-100"
+                    style="min-height:800px; height:auto;"
+                    [src]="form.controls['documentUrl'].value | safe"
+            ></iframe>
+        } @else {
+            <p>Keine Vorschau verfügbar</p>
+        }
+    </div>
+</div>

@@ -1,0 +1,32 @@
+<div class="row">
+    <mat-form-field appearance="outline">
+        <mat-label>Title</mat-label>
+        <input matInput [ngModel]="certificate()?.title">
+    </mat-form-field>
+</div>
+<div class="row">
+    <mat-form-field appearance="outline">
+        <mat-label>From</mat-label>
+        <input matInput [ngModel]="certificate()?.issuedBy">
+    </mat-form-field>
+</div>
+<div class="row">
+    <mat-form-field appearance="outline">
+        <mat-label>Document-URL</mat-label>
+        <input matInput [ngModel]="certificate()?.documentUrl">
+    </mat-form-field>
+</div>
+<div class="row">
+    <h6 style="color:white">Status</h6>
+    @switch (certificate()?.accepted) {
+        @case (CertificateState.PENDING) {
+            <mat-chip class="w-25 ms-2 pending">Pending</mat-chip>
+        }
+        @case (CertificateState.ACCEPTED) {
+            <mat-chip class="w-25 ms-2 accepted">Accepted</mat-chip>
+        }
+        @case (CertificateState.REJECTED) {
+            <mat-chip class="w-25 ms-2rejected">Rejected</mat-chip>
+        }
+    }
+</div>

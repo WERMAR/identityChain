@@ -1,11 +1,16 @@
-import {Injectable} from "@angular/core";
-import {User} from "../auth/model/user.interface";
+import {Injectable, signal} from "@angular/core";
+import {Address} from "../auth/model/address.interface";
 
 @Injectable({providedIn: 'root'})
 export class UserService {
-    private currentUser: User | undefined;
 
-    public setCurrentUser(user: User) {
-        this.currentUser = user;
+    currentWalletAddress = signal<Address | undefined>(undefined);
+
+    resetCurrentWalletAddress(): void {
+        this.currentWalletAddress.set(undefined);
+    }
+
+    setCurrentWalletAddress(walletAddress: Address) {
+        this.currentWalletAddress.set(walletAddress);
     }
 }

@@ -1,0 +1,13 @@
+<div class="container p-2">
+    <div class="row">
+        @for (cert of certificates; track cert.title) {
+            <div class="col-4">
+                <mat-card>
+                    <mat-card-content>
+                        <app-show-certificates-card [certificate]="cert"></app-show-certificates-card>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        }
+    </div>
+</div>
