@@ -1,32 +1,36 @@
+<div class="row mb-3 justify-content-end align-items-center">
+    <div class="col-1 d-flex flex-column justify-content-end align-items-end">
+        <mat-label class="mb-0 me-1">Status:</mat-label>
+    </div>
+    <div class="col-3 d-flex flex-column justify-content-end align-items-start me-1" style="max-width:97px">
+        @switch (certificate()?.accepted) {
+            @case (CertificateState.PENDING) {
+                <mat-chip class="pending" style="max-width:97px">Pending</mat-chip>
+            }
+            @case (CertificateState.ACCEPTED) {
+                <mat-chip class="accepted" style="max-width:97px">Accepted</mat-chip>
+            }
+            @case (CertificateState.REJECTED) {
+                <mat-chip class="rejected" style="max-width:97px">Rejected</mat-chip>
+            }
+        }
+    </div>
+</div>
 <div class="row">
     <mat-form-field appearance="outline">
         <mat-label>Title</mat-label>
-        <input matInput [ngModel]="certificate()?.title">
+        <input matInput [ngModel]="certificate()?.title" disabled>
     </mat-form-field>
 </div>
 <div class="row">
     <mat-form-field appearance="outline">
         <mat-label>From</mat-label>
-        <input matInput [ngModel]="certificate()?.issuedBy">
+        <input matInput [ngModel]="certificate()?.issuedBy" disabled>
     </mat-form-field>
 </div>
 <div class="row">
     <mat-form-field appearance="outline">
         <mat-label>Document-URL</mat-label>
-        <input matInput [ngModel]="certificate()?.documentUrl">
+        <input matInput [ngModel]="certificate()?.documentUrl" disabled>
     </mat-form-field>
-</div>
-<div class="row">
-    <h6 style="color:white">Status</h6>
-    @switch (certificate()?.accepted) {
-        @case (CertificateState.PENDING) {
-            <mat-chip class="w-25 ms-2 pending">Pending</mat-chip>
-        }
-        @case (CertificateState.ACCEPTED) {
-            <mat-chip class="w-25 ms-2 accepted">Accepted</mat-chip>
-        }
-        @case (CertificateState.REJECTED) {
-            <mat-chip class="w-25 ms-2rejected">Rejected</mat-chip>
-        }
-    }
 </div>

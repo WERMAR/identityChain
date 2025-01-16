@@ -1,1 +1,28 @@
-<router-outlet></router-outlet>
+<mat-sidenav-container class="w-100 h-100" style="background-color: #333333">
+    <mat-sidenav mode="side" opened style="background-color: #212121">
+        <div class="p-3">
+            <div class="row align-content-center">
+                <div class="col-3">
+                    <img src="assets/logo.png" width="25px" height="28px"/>
+                </div>
+                <div class="col-8">
+                    <h4 class="m-0">IdentityChain</h4>
+                </div>
+            </div>
+            <hr class="mt-1"/>
+            @if (router.url.includes("login")) {
+                <app-registration-metamask></app-registration-metamask>
+            } @else {
+                <div class="logout-container">
+                    <button mat-fab (click)="onLogout()" matTooltip="Logout" matTooltipPosition="right">
+                        <mat-icon>power_off</mat-icon>
+                    </button>
+                </div>
+                <app-side-nav-list></app-side-nav-list>
+            }
+        </div>
+    </mat-sidenav>
+    <mat-sidenav-content>
+        <router-outlet></router-outlet>
+    </mat-sidenav-content>
+</mat-sidenav-container>

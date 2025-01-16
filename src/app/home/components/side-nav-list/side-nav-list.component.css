@@ -1,0 +1,11 @@
+.item {
+    border-radius: 100px;
+}
+
+.item:hover {
+    background-color: #004F4F;
+}
+
+.active-link-item {
+    background-color: #004F4F !important; /* Note: You could also use a custom theme */
+}
