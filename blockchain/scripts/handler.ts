@@ -26,4 +26,21 @@ export default class IdentityChainHandler {
 	async getMyCertificates() {
 		return (await this._chain.getMyCertificates()) as IdentityChain.CertificateStruct[];
 	}
+
+	async createJob(title: string) {
+		await this._chain.createJob(title);
+	}
+
+	async getAllJobs() {
+		return (await this._chain.getAllJobs()) as IdentityChain.JobStruct[];
+	}
+
+	async applyToJob(jobId: number, certificateIds: number[]) {
+		await this._chain.applyToJob(jobId, certificateIds);
+	}
+	async getApplication(applicationId: number) {
+		return (await this._chain.getApplicationById(
+			applicationId
+		)) as IdentityChain.ApplicationStruct;
+	}
 }
