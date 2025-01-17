@@ -11,16 +11,25 @@ import {
 import {NgClass} from "@angular/common";
 import {MatFabButton} from "@angular/material/button";
 import {CertificateState} from "../../../../enum/certificate-state.enum";
+import {MatChip} from "@angular/material/chips";
+import {MatLabel} from "@angular/material/form-field";
+import {MatCheckbox} from "@angular/material/checkbox";
+import {MatExpansionModule} from "@angular/material/expansion";
 
 @Component({
     selector: 'app-show-personal-certificates',
-    imports: [MatCardModule, MatList, MatListItem, ShowPersonalCertificatesDetailComponent, MatSelectionList, NgClass, MatFabButton],
+    imports: [MatCardModule, MatList, MatListItem, ShowPersonalCertificatesDetailComponent, MatSelectionList, NgClass, MatFabButton, MatChip, MatLabel, MatCheckbox, MatExpansionModule],
     standalone: true,
     templateUrl: './show-personal-certificates.component.html',
     styleUrl: './show-personal-certificates.component.css'
 })
 export class ShowPersonalCertificatesComponent {
-    certificates: Certificate[] = [];
+    private certificates: Certificate[] = [];
+
+    pendingChecked = true;
+    acceptedChecked = true;
+    rejectedChecked = true;
+    filteredCertificates: Certificate[] = [];
 
     selectedCertificate: Certificate | undefined = undefined;
 
@@ -31,6 +40,7 @@ export class ShowPersonalCertificatesComponent {
                 this.toastService.warningDialog('No Certifications found');
                 this.router.navigateByUrl('/home');
             }
+            this.filteredCertificates = this.filterCertificates();
         })
     }
 
@@ -75,6 +85,36 @@ export class ShowPersonalCertificatesComponent {
             default:
                 throw Error("NO STEP IMPLEMENTATION");
         }
+        this.filteredCertificates = this.filterCertificates();
+    }
+
+    onChangeAll($event: any) {
+        this.rejectedChecked = $event.checked;
+        this.acceptedChecked = $event.checked;
+        this.pendingChecked = $event.checked;
+        this.filteredCertificates = this.filterCertificates();
+    }
+
+    onChangePending($event: any) {
+        this.pendingChecked = $event.checked;
+        this.filteredCertificates = this.filterCertificates();
+    }
+
+    onChangeRejected($event: any) {
+        this.rejectedChecked = $event.checked;
+        this.filteredCertificates = this.filterCertificates();
+    }
+
+    onChangeAccepted($event: any) {
+        this.acceptedChecked = $event.checked;
+        this.filteredCertificates = this.filterCertificates();
+    }
+
+    private filterCertificates() {
+        return this.certificates
+            .filter(certificate => certificate.accepted === CertificateState.PENDING ? this.pendingChecked : true)
+            .filter(certificate => certificate.accepted === CertificateState.ACCEPTED ? this.acceptedChecked : true)
+            .filter(certificate => certificate.accepted === CertificateState.DENIED ? this.rejectedChecked : true);
     }
 }
 
