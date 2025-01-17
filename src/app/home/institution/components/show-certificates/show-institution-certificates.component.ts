@@ -14,10 +14,10 @@ import {Router} from "@angular/router";
         ShowCertificatesCardComponent
     ],
     standalone: true,
-    templateUrl: './show-certificates.component.html',
-    styleUrl: './show-certificates.component.css'
+    templateUrl: './show-institution-certificates.component.html',
+    styleUrl: './show-institution-certificates.component.css'
 })
-export class ShowCertificatesComponent {
+export class ShowInstitutionCertificatesComponent {
     certificates: Certificate[] = [];
 
     constructor(private router: Router, private readonly toastService: ToastService, private readonly blockchainService: BlockchainService) {

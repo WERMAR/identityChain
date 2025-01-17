@@ -8,7 +8,6 @@ import {Router, RouterLink, RouterLinkActive} from "@angular/router";
 @Component({
     selector: 'app-side-nav-list',
     imports: [
-        MatIcon,
         MatList,
         MatTooltip,
         NgForOf,

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ShowCertificatesComponent } from './show-certificates.component';
+import { ShowInstitutionCertificatesComponent } from './show-institution-certificates.component';
 
 describe('ShowCertificatesComponent', () => {
-  let component: ShowCertificatesComponent;
-  let fixture: ComponentFixture<ShowCertificatesComponent>;
+  let component: ShowInstitutionCertificatesComponent;
+  let fixture: ComponentFixture<ShowInstitutionCertificatesComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ShowCertificatesComponent]
+      imports: [ShowInstitutionCertificatesComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ShowCertificatesComponent);
+    fixture = TestBed.createComponent(ShowInstitutionCertificatesComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -1,0 +1,22 @@
+.scrollbar {
+    scrollbar-width: thin;
+    overflow-y: scroll;
+    scrollbar-color: #004f4f #181c1c !important;
+}
+
+.item:hover {
+    background-color: #004f4f;
+}
+
+.selected {
+    background-color: #004f4f;
+}
+
+.accept-btn {
+    background-color: #22b062;
+    color: white;
+}
+.reject-btn {
+    background-color: #ee2b48;
+    color: white;
+}

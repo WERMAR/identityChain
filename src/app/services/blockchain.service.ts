@@ -1,7 +1,7 @@
 import {effect, Injectable} from "@angular/core";
 import {MetaMaskService} from "./meta-mask.service";
 import {Certificate, CertificateDto} from "../model/certificate.model";
-import {ethers, JsonRpcSigner} from "ethers";
+import {BigNumberish, ethers, JsonRpcSigner} from "ethers";
 import addresses from "../../../blockchain/ignition/deployments/chain-31337/deployed_addresses.json";
 import contract
     from "../../../blockchain/ignition/deployments/chain-31337/artifacts/IdentityChainModule#IdentityChain.json";
@@ -86,4 +86,19 @@ export class BlockchainService {
     }
 
 
+    acceptCertificate(certificateId: BigNumberish) {
+        return this._chain?.acceptCertificate(certificateId).then(() => {
+            return Promise.resolve(true);
+        }).catch(() => {
+            return Promise.resolve(false);
+        })
+    }
+
+    rejectCertificate(certificateId: BigNumberish) {
+        return this._chain?.denyCertificate(certificateId).then(() => {
+            return Promise.resolve(true);
+        }).catch(() => {
+            return Promise.resolve(false);
+        })
+    }
 }

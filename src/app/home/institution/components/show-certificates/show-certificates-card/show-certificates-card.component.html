@@ -10,7 +10,7 @@
             @case (CertificateState.ACCEPTED) {
                 <mat-chip class="accepted" style="max-width:97px">Accepted</mat-chip>
             }
-            @case (CertificateState.REJECTED) {
+            @case (CertificateState.REJECTED  || CertificateState.DENIED) {
                 <mat-chip class="rejected" style="max-width:97px">Rejected</mat-chip>
             }
         }
