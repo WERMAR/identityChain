@@ -22,13 +22,37 @@ import type {
 } from "./common";
 
 export declare namespace IdentityChain {
+  export type JobStruct = {
+    jobId: BigNumberish;
+    title: string;
+    createdBy: AddressLike;
+    applications: BigNumberish[];
+  };
+
+  export type JobStructOutput = [
+    jobId: bigint,
+    title: string,
+    createdBy: string,
+    applications: bigint[]
+  ] & {
+    jobId: bigint;
+    title: string;
+    createdBy: string;
+    applications: bigint[];
+  };
+
+  export type ApplicationStruct = { certificateIds: BigNumberish[] };
+
+  export type ApplicationStructOutput = [certificateIds: bigint[]] & {
+    certificateIds: bigint[];
+  };
+
   export type CertificateStruct = {
     certificateId: BigNumberish;
     title: string;
     issuedBy: AddressLike;
     document: string;
     issuedAt: BigNumberish;
-    sharedWith: AddressLike[];
     accepted: string;
   };
 
@@ -38,7 +62,6 @@ export declare namespace IdentityChain {
     issuedBy: string,
     document: string,
     issuedAt: bigint,
-    sharedWith: string[],
     accepted: string
   ] & {
     certificateId: bigint;
@@ -46,7 +69,6 @@ export declare namespace IdentityChain {
     issuedBy: string;
     document: string;
     issuedAt: bigint;
-    sharedWith: string[];
     accepted: string;
   };
 }
@@ -55,12 +77,16 @@ export interface IdentityChainInterface extends Interface {
   getFunction(
     nameOrSignature:
       | "acceptCertificate"
+      | "applyToJob"
       | "createCertificate"
+      | "createJob"
       | "denyCertificate"
+      | "getAllJobs"
+      | "getApplicationById"
+      | "getCertificateById"
       | "getMyCertificates"
-      | "getSharedCertificates"
+      | "getMyJobs"
       | "ping"
-      | "shareCertificate"
   ): FunctionFragment;
 
   encodeFunctionData(
@@ -68,52 +94,66 @@ export interface IdentityChainInterface extends Interface {
     values: [BigNumberish]
   ): string;
   encodeFunctionData(
+    functionFragment: "applyToJob",
+    values: [BigNumberish, BigNumberish[]]
+  ): string;
+  encodeFunctionData(
     functionFragment: "createCertificate",
     values: [AddressLike, string, string]
   ): string;
+  encodeFunctionData(functionFragment: "createJob", values: [string]): string;
   encodeFunctionData(
     functionFragment: "denyCertificate",
+    values: [BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "getAllJobs",
+    values?: undefined
+  ): string;
+  encodeFunctionData(
+    functionFragment: "getApplicationById",
+    values: [BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "getCertificateById",
     values: [BigNumberish]
   ): string;
   encodeFunctionData(
     functionFragment: "getMyCertificates",
     values?: undefined
   ): string;
-  encodeFunctionData(
-    functionFragment: "getSharedCertificates",
-    values: [AddressLike]
-  ): string;
+  encodeFunctionData(functionFragment: "getMyJobs", values?: undefined): string;
   encodeFunctionData(functionFragment: "ping", values?: undefined): string;
-  encodeFunctionData(
-    functionFragment: "shareCertificate",
-    values: [BigNumberish, AddressLike]
-  ): string;
 
   decodeFunctionResult(
     functionFragment: "acceptCertificate",
     data: BytesLike
   ): Result;
+  decodeFunctionResult(functionFragment: "applyToJob", data: BytesLike): Result;
   decodeFunctionResult(
     functionFragment: "createCertificate",
     data: BytesLike
   ): Result;
+  decodeFunctionResult(functionFragment: "createJob", data: BytesLike): Result;
   decodeFunctionResult(
     functionFragment: "denyCertificate",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(functionFragment: "getAllJobs", data: BytesLike): Result;
+  decodeFunctionResult(
+    functionFragment: "getApplicationById",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "getCertificateById",
     data: BytesLike
   ): Result;
   decodeFunctionResult(
     functionFragment: "getMyCertificates",
     data: BytesLike
   ): Result;
-  decodeFunctionResult(
-    functionFragment: "getSharedCertificates",
-    data: BytesLike
-  ): Result;
+  decodeFunctionResult(functionFragment: "getMyJobs", data: BytesLike): Result;
   decodeFunctionResult(functionFragment: "ping", data: BytesLike): Result;
-  decodeFunctionResult(
-    functionFragment: "shareCertificate",
-    data: BytesLike
-  ): Result;
 }
 
 export interface IdentityChain extends BaseContract {
@@ -165,16 +205,42 @@ export interface IdentityChain extends BaseContract {
     "nonpayable"
   >;
 
+  applyToJob: TypedContractMethod<
+    [jobId: BigNumberish, certificateIds: BigNumberish[]],
+    [void],
+    "nonpayable"
+  >;
+
   createCertificate: TypedContractMethod<
     [receiver: AddressLike, title: string, document: string],
     [void],
     "nonpayable"
   >;
 
+  createJob: TypedContractMethod<[title: string], [void], "nonpayable">;
+
   denyCertificate: TypedContractMethod<
     [certificateId: BigNumberish],
     [void],
     "nonpayable"
+  >;
+
+  getAllJobs: TypedContractMethod<
+    [],
+    [IdentityChain.JobStructOutput[]],
+    "view"
+  >;
+
+  getApplicationById: TypedContractMethod<
+    [applicationId: BigNumberish],
+    [IdentityChain.ApplicationStructOutput],
+    "view"
+  >;
+
+  getCertificateById: TypedContractMethod<
+    [certificateId: BigNumberish],
+    [IdentityChain.CertificateStructOutput],
+    "view"
   >;
 
   getMyCertificates: TypedContractMethod<
@@ -183,19 +249,9 @@ export interface IdentityChain extends BaseContract {
     "view"
   >;
 
-  getSharedCertificates: TypedContractMethod<
-    [user: AddressLike],
-    [IdentityChain.CertificateStructOutput[]],
-    "view"
-  >;
+  getMyJobs: TypedContractMethod<[], [IdentityChain.JobStructOutput[]], "view">;
 
   ping: TypedContractMethod<[], [string], "view">;
-
-  shareCertificate: TypedContractMethod<
-    [certificateId: BigNumberish, receiver: AddressLike],
-    [void],
-    "nonpayable"
-  >;
 
   getFunction<T extends ContractMethod = ContractMethod>(
     key: string | FunctionFragment
@@ -205,6 +261,13 @@ export interface IdentityChain extends BaseContract {
     nameOrSignature: "acceptCertificate"
   ): TypedContractMethod<[certificateId: BigNumberish], [void], "nonpayable">;
   getFunction(
+    nameOrSignature: "applyToJob"
+  ): TypedContractMethod<
+    [jobId: BigNumberish, certificateIds: BigNumberish[]],
+    [void],
+    "nonpayable"
+  >;
+  getFunction(
     nameOrSignature: "createCertificate"
   ): TypedContractMethod<
     [receiver: AddressLike, title: string, document: string],
@@ -212,28 +275,37 @@ export interface IdentityChain extends BaseContract {
     "nonpayable"
   >;
   getFunction(
+    nameOrSignature: "createJob"
+  ): TypedContractMethod<[title: string], [void], "nonpayable">;
+  getFunction(
     nameOrSignature: "denyCertificate"
   ): TypedContractMethod<[certificateId: BigNumberish], [void], "nonpayable">;
+  getFunction(
+    nameOrSignature: "getAllJobs"
+  ): TypedContractMethod<[], [IdentityChain.JobStructOutput[]], "view">;
+  getFunction(
+    nameOrSignature: "getApplicationById"
+  ): TypedContractMethod<
+    [applicationId: BigNumberish],
+    [IdentityChain.ApplicationStructOutput],
+    "view"
+  >;
+  getFunction(
+    nameOrSignature: "getCertificateById"
+  ): TypedContractMethod<
+    [certificateId: BigNumberish],
+    [IdentityChain.CertificateStructOutput],
+    "view"
+  >;
   getFunction(
     nameOrSignature: "getMyCertificates"
   ): TypedContractMethod<[], [IdentityChain.CertificateStructOutput[]], "view">;
   getFunction(
-    nameOrSignature: "getSharedCertificates"
-  ): TypedContractMethod<
-    [user: AddressLike],
-    [IdentityChain.CertificateStructOutput[]],
-    "view"
-  >;
+    nameOrSignature: "getMyJobs"
+  ): TypedContractMethod<[], [IdentityChain.JobStructOutput[]], "view">;
   getFunction(
     nameOrSignature: "ping"
   ): TypedContractMethod<[], [string], "view">;
-  getFunction(
-    nameOrSignature: "shareCertificate"
-  ): TypedContractMethod<
-    [certificateId: BigNumberish, receiver: AddressLike],
-    [void],
-    "nonpayable"
-  >;
 
   filters: {};
 }
