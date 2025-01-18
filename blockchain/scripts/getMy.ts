@@ -5,7 +5,7 @@ async function getMy() {
 	const [thws, alejandro, marcel, caro, microsoft] =
 		await ethers.getSigners();
 
-	let handler = new IdentityChainHandler(alejandro);
+	let handler = new IdentityChainHandler(caro);
 	let res = await handler.getMyCertificates();
 	console.log(res);
 }

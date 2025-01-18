@@ -8,16 +8,29 @@ contract IdentityChain {
         address issuedBy;
         string document;
         uint256 issuedAt;
-        address[] sharedWith;
         string accepted;
     }
 
     struct Application {
-        Certificate[] certificates;
+        uint[] certificateIds;
     }
 
-    mapping(address => Certificate[]) private users;
-    mapping(string => Application[]) private jobs;
+    struct Job {
+        uint jobId;
+        string title;
+        address createdBy;
+        uint[] applications;
+    }
+
+    mapping(uint => Certificate) private certificateStore;
+    uint private certificateCount = 0;
+    mapping(address => uint[]) private users;
+    mapping(address => uint[]) private issued;
+    mapping(uint => Job) private jobStore;
+    uint private jobCount = 0;
+    mapping(address => uint[]) private businesses;
+    mapping(uint => Application) private applicationStore;
+    uint private applicationCount = 0;
 
 
     function ping() external pure returns (string memory) {
@@ -32,81 +45,97 @@ contract IdentityChain {
         require(receiver != address(0), "Invalid receiver address");
         require(bytes(title).length > 0, "Title cannot be empty");
 
+        certificateCount++;
         Certificate memory newCertificate = Certificate({
-            certificateId: users[receiver].length,
+            certificateId: certificateCount,
             title: title,
             issuedBy: msg.sender,
             accepted: "PENDING",
             document: document,
-            sharedWith: new address[](0),
             issuedAt: block.timestamp
         });
-
-        users[receiver].push(newCertificate);
+        certificateStore[certificateCount] = newCertificate;
+        users[receiver].push(certificateCount);
+        issued[msg.sender].push(certificateCount);
     }
 
     function getMyCertificates() public view returns (Certificate[] memory) {
-        return users[msg.sender];
+        return getCertificatesByArray(users[msg.sender]);
     }
 
-    function getCertificates(
-        address receiver
-    ) private view returns (Certificate[] memory) {
-        return users[receiver];
+    function getIssuedCertificates() private view returns (Certificate[] memory) {
+        return getCertificatesByArray(issued[msg.sender]);
     }
 
-    function getCertificateById(uint certificateId) private view returns (Certificate storage) {
-        Certificate[] storage userCertificates = users[msg.sender];
-        for (uint i = 0; i < userCertificates.length; i++) {
-            if (userCertificates[i].certificateId == certificateId) {
-                return userCertificates[i];
-            }
+    function getCertificateById(uint certificateId) public view returns (Certificate memory) {
+        return certificateStore[certificateId];
+    }
+
+    function getCertificatesByArray(uint[] memory certificateIds) private view returns (Certificate[] memory) {
+        Certificate[] memory foundCertificates = new Certificate[](certificateIds.length);
+        for (uint i = 0; i<certificateIds.length; i++) {
+            foundCertificates[i] = certificateStore[certificateIds[i]];
         }
-        revert("Certificate not found");
+        return foundCertificates;
     }
 
     function acceptCertificate(uint certificateId) public {
-        Certificate storage certificate = getCertificateById(certificateId);
+        Certificate storage certificate = certificateStore[certificateId];
         certificate.accepted = "ACCEPTED";
     }
 
     function denyCertificate(uint certificateId) public {
-        Certificate storage certificate = getCertificateById(certificateId);
+        Certificate storage certificate = certificateStore[certificateId];
         certificate.accepted = "DENIED";
     }
 
-    function shareCertificate(uint certificateId, address receiver) public {
-        Certificate storage certificate = getCertificateById(certificateId);
-        for (uint i = 0; i < certificate.sharedWith.length; i++) {
-            require(certificate.sharedWith[i] != receiver, "Address already shared with this certificate");
-        }
-        certificate.sharedWith.push(receiver);
+    function createJob(string memory title) public {
+        jobCount++;
+        Job memory newJob = Job({
+            jobId: jobCount,
+            title: title,
+            createdBy: msg.sender,
+            applications: new uint[](0)
+        });
+        jobStore[jobCount] = newJob;
+        businesses[msg.sender].push(jobCount);
     }
 
-    function getSharedCertificates(address user) public view returns (Certificate[] memory) {
-        Certificate[] storage userCerts = users[user];
-        
-        // Create a temporary array to hold the maximum possible size
-        Certificate[] memory tempArray = new Certificate[](userCerts.length);
-        uint count = 0;
+    function getJobById (uint jobId) private view returns (Job storage) {
+        return jobStore[jobId];
+    }
 
-        // Single loop to filter shared certificates
-        for (uint i = 0; i < userCerts.length; i++) {
-            for (uint j = 0; j < userCerts[i].sharedWith.length; j++) {
-                if (userCerts[i].sharedWith[j] == msg.sender) {
-                    tempArray[count] = userCerts[i]; // Store the certificate in the temp array
-                    count++;
-                    break; // No need to check further if found
-                }
-            }
+    function getJobsByArray (uint[] memory jobIds) private view returns (Job[] memory) {
+        Job[] memory foundJobs = new Job[](jobIds.length);
+        for (uint i = 0; i<jobIds.length; i++) {
+            foundJobs[i] = jobStore[jobIds[i]];
         }
+        return foundJobs;
+    }
 
-        // Create a memory array of the exact size
-        Certificate[] memory ret = new Certificate[](count);
-        for (uint i = 0; i < count; i++) {
-            ret[i] = tempArray[i]; // Copy the valid certificates to the final array
+    function getAllJobs() public view returns (Job[] memory) {
+        Job[] memory allJobs = new Job[](jobCount);
+        for (uint i = 0; i<jobCount; i++) {
+            allJobs[i] = jobStore[i];
         }
+        return allJobs;
+    }
 
-        return ret; // Return the memory array of shared certificates
+    function getMyJobs() public view returns (Job[] memory) {
+        return getJobsByArray(businesses[msg.sender]);
+    }
+
+    function getApplicationById (uint applicationId) public view returns (Application memory) {
+        return applicationStore[applicationId];
+    }
+
+    function applyToJob(uint jobId, uint[] memory certificateIds) public {
+        applicationCount++;
+        Job storage job = getJobById(jobId);
+        Application memory newApplication = Application({
+            certificateIds: certificateIds
+        });
+        applicationStore[applicationCount] = newApplication;
+        job.applications.push(applicationCount);
     }
 }
