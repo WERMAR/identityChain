@@ -10,7 +10,6 @@ import {Router, RouterLink, RouterLinkActive} from "@angular/router";
     imports: [
         MatList,
         MatTooltip,
-        NgForOf,
         RouterLink,
         MatListItem,
         RouterLinkActive

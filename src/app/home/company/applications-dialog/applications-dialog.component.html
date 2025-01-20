@@ -1,0 +1,35 @@
+<h2 mat-dialog-title>{{ sender }}</h2>
+<hr>
+<mat-dialog-content class="overflow-hidden">
+    <div class="row h-100">
+        <div class="col-5">
+            <table style="background-color: transparent" mat-table [dataSource]="certificates">
+                <ng-container matColumnDef="title">
+                    <th mat-header-cell *matHeaderCellDef>Title</th>
+                    <td mat-cell *matCellDef="let element"> {{ element.title }}</td>
+                </ng-container>
+                <ng-container matColumnDef="sender">
+                    <th mat-header-cell *matHeaderCellDef>Aussteller</th>
+                    <td mat-cell *matCellDef="let element"> {{ element.issuedBy }}</td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="onSelectDocument(row)" class="item"
+                    [ngClass]="{'selected': selectedDocument?.certificateId == row.certificateId}"></tr>
+            </table>
+        </div>
+        <div class="col-7 p-2">
+            @if (selectedDocument?.documentUrl) {
+                <iframe
+                        class="w-100 h-75"
+                        style="min-height:800px; height:auto;"
+                        [src]="selectedDocument!.documentUrl | safe"
+                ></iframe>
+            } @else {
+                <p>Keine Vorschau verfügbar</p>
+            }
+        </div>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-fab class="h-25" (click)="close()">Close</button>
+</mat-dialog-actions>

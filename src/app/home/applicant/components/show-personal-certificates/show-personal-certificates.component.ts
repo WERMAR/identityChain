@@ -34,11 +34,11 @@ export class ShowPersonalCertificatesComponent {
     selectedCertificate: Certificate | undefined = undefined;
 
     constructor(private router: Router, private readonly toastService: ToastService, private readonly blockchainService: BlockchainService) {
-        this.blockchainService.getCertificates().then((certificates) => {
+        this.blockchainService.getCertificates(false).then((certificates) => {
             this.certificates = certificates;
             if (this.certificates.length === 0) {
                 this.toastService.warningDialog('No Certifications found');
-                this.router.navigateByUrl('/home');
+                this.router.navigateByUrl('/home/applicant');
             }
             this.filteredCertificates = this.filterCertificates();
         })

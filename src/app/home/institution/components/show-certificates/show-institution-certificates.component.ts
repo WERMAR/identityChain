@@ -21,7 +21,7 @@ export class ShowInstitutionCertificatesComponent {
     certificates: Certificate[] = [];
 
     constructor(private router: Router, private readonly toastService: ToastService, private readonly blockchainService: BlockchainService) {
-        this.blockchainService.getCertificates().then((certificates) => {
+        this.blockchainService.getCertificates(true).then((certificates) => {
             this.certificates = certificates;
             if (this.certificates.length === 0) {
                 this.toastService.warningDialog('No Certifications found');

@@ -20,7 +20,6 @@ export class LoginMetamaskComponent {
         effect(() => {
             if (metaMaskService.loginSuccessful() && this.userService.currentWalletAddress()) {
                 this.router.navigateByUrl('/home').then(() => {
-                    console.log('Navigation erfolgreich!');
                 });
             }
         })

@@ -25,6 +25,7 @@ export declare namespace IdentityChain {
   export type JobStruct = {
     jobId: BigNumberish;
     title: string;
+    description: string;
     createdBy: AddressLike;
     applications: BigNumberish[];
   };
@@ -32,11 +33,13 @@ export declare namespace IdentityChain {
   export type JobStructOutput = [
     jobId: bigint,
     title: string,
+    description: string,
     createdBy: string,
     applications: bigint[]
   ] & {
     jobId: bigint;
     title: string;
+    description: string;
     createdBy: string;
     applications: bigint[];
   };
@@ -84,6 +87,7 @@ export interface IdentityChainInterface extends Interface {
       | "getAllJobs"
       | "getApplicationById"
       | "getCertificateById"
+      | "getIssuedCertificates"
       | "getMyCertificates"
       | "getMyJobs"
       | "ping"
@@ -101,7 +105,10 @@ export interface IdentityChainInterface extends Interface {
     functionFragment: "createCertificate",
     values: [AddressLike, string, string]
   ): string;
-  encodeFunctionData(functionFragment: "createJob", values: [string]): string;
+  encodeFunctionData(
+    functionFragment: "createJob",
+    values: [string, string]
+  ): string;
   encodeFunctionData(
     functionFragment: "denyCertificate",
     values: [BigNumberish]
@@ -117,6 +124,10 @@ export interface IdentityChainInterface extends Interface {
   encodeFunctionData(
     functionFragment: "getCertificateById",
     values: [BigNumberish]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "getIssuedCertificates",
+    values?: undefined
   ): string;
   encodeFunctionData(
     functionFragment: "getMyCertificates",
@@ -146,6 +157,10 @@ export interface IdentityChainInterface extends Interface {
   ): Result;
   decodeFunctionResult(
     functionFragment: "getCertificateById",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "getIssuedCertificates",
     data: BytesLike
   ): Result;
   decodeFunctionResult(
@@ -217,7 +232,11 @@ export interface IdentityChain extends BaseContract {
     "nonpayable"
   >;
 
-  createJob: TypedContractMethod<[title: string], [void], "nonpayable">;
+  createJob: TypedContractMethod<
+    [title: string, description: string],
+    [void],
+    "nonpayable"
+  >;
 
   denyCertificate: TypedContractMethod<
     [certificateId: BigNumberish],
@@ -240,6 +259,12 @@ export interface IdentityChain extends BaseContract {
   getCertificateById: TypedContractMethod<
     [certificateId: BigNumberish],
     [IdentityChain.CertificateStructOutput],
+    "view"
+  >;
+
+  getIssuedCertificates: TypedContractMethod<
+    [],
+    [IdentityChain.CertificateStructOutput[]],
     "view"
   >;
 
@@ -276,7 +301,11 @@ export interface IdentityChain extends BaseContract {
   >;
   getFunction(
     nameOrSignature: "createJob"
-  ): TypedContractMethod<[title: string], [void], "nonpayable">;
+  ): TypedContractMethod<
+    [title: string, description: string],
+    [void],
+    "nonpayable"
+  >;
   getFunction(
     nameOrSignature: "denyCertificate"
   ): TypedContractMethod<[certificateId: BigNumberish], [void], "nonpayable">;
@@ -297,6 +326,9 @@ export interface IdentityChain extends BaseContract {
     [IdentityChain.CertificateStructOutput],
     "view"
   >;
+  getFunction(
+    nameOrSignature: "getIssuedCertificates"
+  ): TypedContractMethod<[], [IdentityChain.CertificateStructOutput[]], "view">;
   getFunction(
     nameOrSignature: "getMyCertificates"
   ): TypedContractMethod<[], [IdentityChain.CertificateStructOutput[]], "view">;

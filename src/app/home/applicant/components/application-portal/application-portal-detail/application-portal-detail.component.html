@@ -1,0 +1,13 @@
+<div class="row">
+    <mat-label style="font-size: x-large">Stellenausschreibung</mat-label>
+    <hr class="m-1 mb-3 w-100">
+    <div class="col-12 ps-3">
+        <mat-label style="font-size: large">{{ AcurrentJob.title }}</mat-label>
+        <div class="pt-2 ps-2">
+            <mat-label style="font-size: medium" class="text-wrap"> {{ AcurrentJob.description }}</mat-label>
+        </div>
+    </div>
+    <div class="row justify-content-end">
+        <button mat-fab class="w-25" (click)="openDialog(AcurrentJob)">Jetzt bewerben</button>
+    </div>
+</div>

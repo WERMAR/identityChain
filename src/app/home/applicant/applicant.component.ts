@@ -20,4 +20,8 @@ export class ApplicantComponent {
     onShowCertificates() {
         this.router.navigateByUrl("/home/applicant/show");
     }
+
+    onShowPortal() {
+        this.router.navigateByUrl("/home/applicant/portal");
+    }
 }

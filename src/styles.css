@@ -32,3 +32,12 @@ body {
     stroke: rgb(199, 5, 5) !important; /* Accent color */
     color: rgba(25, 118, 210, 0); /* Accent text color */
 }
+
+.item:hover {
+    background-color: #007777;
+}
+
+.selected {
+    background-color: #004f4f;
+}
+

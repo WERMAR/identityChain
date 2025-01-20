@@ -5,7 +5,6 @@ export interface Certificate {
     certificateId: BigNumberish;
     receiver: string;
     issuedBy: string;
-    sharedWith: string[];
     title: string;
     documentUrl: string;
     accepted: CertificateState;

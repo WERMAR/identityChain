@@ -20,9 +20,7 @@ export class MetaMaskService {
             (window as any).ethereum
                 .request({method: 'eth_requestAccounts'})
                 .then(async (accounts: string[]) => {
-                    console.info(`Verbunden mit Adresse: ${accounts}`);
                     if (accounts.length === 1) {
-                        console.info(`Verbunden mit Adresse: ${accounts[0]}`);
                         this.loginSuccessful.set(true);
                         this.userService.setCurrentWalletAddress({wallet: accounts[0]});
 
@@ -34,8 +32,7 @@ export class MetaMaskService {
                         const signer = await provider.getSigner();
                         // Now you can use the signer
                         signer.getAddress().then((address: string) => {
-                            console.log("Signer address:", address);
-                            console.log("Signer ", signer);
+                            console.info("Signer address:", address);
                         });
                         this.signer.set(signer)
                     }

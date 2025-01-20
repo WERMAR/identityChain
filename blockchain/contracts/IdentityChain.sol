@@ -18,6 +18,7 @@ contract IdentityChain {
     struct Job {
         uint jobId;
         string title;
+        string description;
         address createdBy;
         uint[] applications;
     }
@@ -28,10 +29,10 @@ contract IdentityChain {
     mapping(address => uint[]) private issued;
     mapping(uint => Job) private jobStore;
     uint private jobCount = 0;
+    uint[] private _jobIds;
     mapping(address => uint[]) private businesses;
     mapping(uint => Application) private applicationStore;
     uint private applicationCount = 0;
-
 
     function ping() external pure returns (string memory) {
         return "Pong";
@@ -63,7 +64,7 @@ contract IdentityChain {
         return getCertificatesByArray(users[msg.sender]);
     }
 
-    function getIssuedCertificates() private view returns (Certificate[] memory) {
+    function getIssuedCertificates() public view returns (Certificate[] memory) {
         return getCertificatesByArray(issued[msg.sender]);
     }
 
@@ -89,15 +90,17 @@ contract IdentityChain {
         certificate.accepted = "DENIED";
     }
 
-    function createJob(string memory title) public {
+    function createJob(string memory title, string memory description) public {
         jobCount++;
         Job memory newJob = Job({
             jobId: jobCount,
             title: title,
+            description: description,
             createdBy: msg.sender,
             applications: new uint[](0)
         });
         jobStore[jobCount] = newJob;
+        _jobIds.push(jobCount); // Store the job ID
         businesses[msg.sender].push(jobCount);
     }
 
@@ -115,8 +118,8 @@ contract IdentityChain {
 
     function getAllJobs() public view returns (Job[] memory) {
         Job[] memory allJobs = new Job[](jobCount);
-        for (uint i = 0; i<jobCount; i++) {
-            allJobs[i] = jobStore[i];
+        for (uint i = 0; i < jobCount; i++) {
+            allJobs[i] = jobStore[_jobIds[i]];
         }
         return allJobs;
     }

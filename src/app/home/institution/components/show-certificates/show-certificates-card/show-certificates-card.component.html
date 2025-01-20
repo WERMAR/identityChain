@@ -10,7 +10,7 @@
             @case (CertificateState.ACCEPTED) {
                 <mat-chip class="accepted" style="max-width:97px">Accepted</mat-chip>
             }
-            @case (CertificateState.REJECTED  || CertificateState.DENIED) {
+            @case (CertificateState.REJECTED || CertificateState.DENIED) {
                 <mat-chip class="rejected" style="max-width:97px">Rejected</mat-chip>
             }
         }
@@ -24,8 +24,8 @@
 </div>
 <div class="row">
     <mat-form-field appearance="outline">
-        <mat-label>From</mat-label>
-        <input matInput [ngModel]="certificate()?.issuedBy" disabled>
+        <mat-label>Empfänger</mat-label>
+        <input matInput [ngModel]="certificate()?.receiver" disabled>
     </mat-form-field>
 </div>
 <div class="row">
