@@ -137,6 +137,7 @@ contract IdentityChain {
         return applicationStore[applicationId];
     }
 
+    // TODO: Fix issue with duplicate applications per Job from same User
     function applyToJob(uint jobId, uint[] memory certificateIds) public {
         applicationCount++;
         Job storage job = getJobById(jobId);
