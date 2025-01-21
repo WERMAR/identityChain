@@ -124,7 +124,7 @@ export class BlockchainService {
     }
 
     fetchJobsSpecificForCompany() {
-        this._chain?.getMyJobs().then((response) => {
+        this._chain?.getMyJobs(true).then((response) => {
             this.companySpecificJobs.set(this.mapJobResponse(response));
         })
     }
@@ -242,5 +242,14 @@ export class BlockchainService {
             console.log(error);
             return Promise.resolve(false);
         })
+    }
+
+    getMyJobs() {
+        return this._chain?.getMyJobs(false).then((response) => {
+            return this.mapJobResponse(response);
+        }).catch((error) => {
+            console.log(error);
+            return Promise.resolve([]);
+        });
     }
 }

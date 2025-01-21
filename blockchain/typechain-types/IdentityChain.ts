@@ -133,7 +133,7 @@ export interface IdentityChainInterface extends Interface {
     functionFragment: "getMyCertificates",
     values?: undefined
   ): string;
-  encodeFunctionData(functionFragment: "getMyJobs", values?: undefined): string;
+  encodeFunctionData(functionFragment: "getMyJobs", values: [boolean]): string;
   encodeFunctionData(functionFragment: "ping", values?: undefined): string;
 
   decodeFunctionResult(
@@ -274,7 +274,11 @@ export interface IdentityChain extends BaseContract {
     "view"
   >;
 
-  getMyJobs: TypedContractMethod<[], [IdentityChain.JobStructOutput[]], "view">;
+  getMyJobs: TypedContractMethod<
+    [_forCompany: boolean],
+    [IdentityChain.JobStructOutput[]],
+    "view"
+  >;
 
   ping: TypedContractMethod<[], [string], "view">;
 
@@ -334,7 +338,11 @@ export interface IdentityChain extends BaseContract {
   ): TypedContractMethod<[], [IdentityChain.CertificateStructOutput[]], "view">;
   getFunction(
     nameOrSignature: "getMyJobs"
-  ): TypedContractMethod<[], [IdentityChain.JobStructOutput[]], "view">;
+  ): TypedContractMethod<
+    [_forCompany: boolean],
+    [IdentityChain.JobStructOutput[]],
+    "view"
+  >;
   getFunction(
     nameOrSignature: "ping"
   ): TypedContractMethod<[], [string], "view">;

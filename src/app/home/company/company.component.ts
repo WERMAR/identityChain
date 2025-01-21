@@ -62,6 +62,8 @@ export class CompanyComponent implements OnInit, OnDestroy {
             this.blockchainService.createJob(this.titleOfJob, this.descriptionOfJob).then((result) => {
                 if (result) {
                     this.createJob = false;
+                    this.titleOfJob = '';
+                    this.descriptionOfJob = '';
                 }
             });
         }

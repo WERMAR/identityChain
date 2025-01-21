@@ -31,6 +31,7 @@ contract IdentityChain {
     uint private jobCount = 0;
     uint[] private _jobIds;
     mapping(address => uint[]) private businesses;
+    mapping(address => uint[]) private personalAppliedJob;
     mapping(uint => Application) private applicationStore;
     uint private applicationCount = 0;
 
@@ -74,7 +75,7 @@ contract IdentityChain {
 
     function getCertificatesByArray(uint[] memory certificateIds) private view returns (Certificate[] memory) {
         Certificate[] memory foundCertificates = new Certificate[](certificateIds.length);
-        for (uint i = 0; i<certificateIds.length; i++) {
+        for (uint i = 0; i < certificateIds.length; i++) {
             foundCertificates[i] = certificateStore[certificateIds[i]];
         }
         return foundCertificates;
@@ -104,13 +105,13 @@ contract IdentityChain {
         businesses[msg.sender].push(jobCount);
     }
 
-    function getJobById (uint jobId) private view returns (Job storage) {
+    function getJobById(uint jobId) private view returns (Job storage) {
         return jobStore[jobId];
     }
 
-    function getJobsByArray (uint[] memory jobIds) private view returns (Job[] memory) {
+    function getJobsByArray(uint[] memory jobIds) private view returns (Job[] memory) {
         Job[] memory foundJobs = new Job[](jobIds.length);
-        for (uint i = 0; i<jobIds.length; i++) {
+        for (uint i = 0; i < jobIds.length; i++) {
             foundJobs[i] = jobStore[jobIds[i]];
         }
         return foundJobs;
@@ -124,11 +125,15 @@ contract IdentityChain {
         return allJobs;
     }
 
-    function getMyJobs() public view returns (Job[] memory) {
-        return getJobsByArray(businesses[msg.sender]);
+    function getMyJobs(bool _forCompany) public view returns (Job[] memory) {
+        if (_forCompany) {
+            return getJobsByArray(businesses[msg.sender]);
+        } else {
+            return getJobsByArray(personalAppliedJob[msg.sender]);
+        }
     }
 
-    function getApplicationById (uint applicationId) public view returns (Application memory) {
+    function getApplicationById(uint applicationId) public view returns (Application memory) {
         return applicationStore[applicationId];
     }
 
@@ -140,5 +145,6 @@ contract IdentityChain {
         });
         applicationStore[applicationCount] = newApplication;
         job.applications.push(applicationCount);
+        personalAppliedJob[msg.sender].push(jobId);
     }
 }
