@@ -2,7 +2,7 @@
     @if (selectedCertificate()) {
         <div class="col-4">
             <!-- Formular -->
-            <h2>Zertifikat erstellen</h2>
+            <h2>{{ selectedCertificate()?.title }}</h2>
             <form [formGroup]="form">
                 <!-- Titel -->
                 <div class="row">
