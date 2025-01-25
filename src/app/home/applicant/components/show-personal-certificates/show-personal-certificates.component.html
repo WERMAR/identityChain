@@ -18,6 +18,7 @@
                         <mat-checkbox class="col-4" [checked]="rejectedChecked" (change)="onChangeRejected($event)">Rejected</mat-checkbox>
                     </div>
                 </mat-expansion-panel>
+                <h3 class="mt-4 mb-1">Deine Zertifikate</h3>
                 <hr>
                 <mat-selection-list class="h-100 scrollbar" style="max-width: 100%;">
                     @for (certificate of filteredCertificates; track certificate.certificateId) {
