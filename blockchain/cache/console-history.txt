@@ -1,2 +1,1 @@
-exit
 await network.provider.request({method: "hardhat_reset", params: []});

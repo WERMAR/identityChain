@@ -4,7 +4,7 @@ import {LoginMetamaskComponent} from "../../components/registration-metamask/log
 
 @Component({
   selector: 'app-auth',
-  imports: [MatTabsModule, LoginMetamaskComponent],
+  imports: [MatTabsModule],
   standalone: true,
   templateUrl: './auth.component.html',
   styleUrl: './auth.component.css'

@@ -4,7 +4,8 @@ import {CertificateState} from "../enum/certificate-state.enum";
 export interface Certificate {
     certificateId: BigNumberish;
     receiver: string;
-    issuedBy: string;
+    issuer: string;
+    created: Date;
     title: string;
     documentUrl: string;
     accepted: CertificateState;

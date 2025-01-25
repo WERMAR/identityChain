@@ -5,9 +5,10 @@ contract IdentityChain {
     struct Certificate {
         uint certificateId;
         string title;
-        address issuedBy;
+        address issuer;
+        address receiver;
         string document;
-        uint256 issuedAt;
+        uint256 created;
         string accepted;
     }
 
@@ -51,10 +52,11 @@ contract IdentityChain {
         Certificate memory newCertificate = Certificate({
             certificateId: certificateCount,
             title: title,
-            issuedBy: msg.sender,
+            issuer: msg.sender,
+            receiver: receiver,
             accepted: "PENDING",
             document: document,
-            issuedAt: block.timestamp
+            created: block.timestamp
         });
         certificateStore[certificateCount] = newCertificate;
         users[receiver].push(certificateCount);
@@ -137,7 +139,6 @@ contract IdentityChain {
         return applicationStore[applicationId];
     }
 
-    // TODO: Fix issue with duplicate applications per Job from same User
     function applyToJob(uint jobId, uint[] memory certificateIds) public {
         applicationCount++;
         Job storage job = getJobById(jobId);

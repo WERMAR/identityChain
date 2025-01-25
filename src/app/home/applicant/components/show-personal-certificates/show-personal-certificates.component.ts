@@ -18,7 +18,7 @@ import {MatExpansionModule} from "@angular/material/expansion";
 
 @Component({
     selector: 'app-show-personal-certificates',
-    imports: [MatCardModule, MatList, MatListItem, ShowPersonalCertificatesDetailComponent, MatSelectionList, NgClass, MatFabButton, MatChip, MatLabel, MatCheckbox, MatExpansionModule],
+    imports: [MatCardModule, MatListItem, ShowPersonalCertificatesDetailComponent, MatSelectionList, NgClass, MatFabButton, MatChip, MatLabel, MatCheckbox, MatExpansionModule],
     standalone: true,
     templateUrl: './show-personal-certificates.component.html',
     styleUrl: './show-personal-certificates.component.css'

@@ -1,5 +1,6 @@
-import {Injectable, signal} from "@angular/core";
+import {effect, Injectable, signal} from "@angular/core";
 import {Address} from "../auth/model/address.interface";
+import {MetaMaskService} from "./meta-mask.service";
 
 @Injectable({providedIn: 'root'})
 export class UserService {

@@ -27,7 +27,6 @@ import {JobDetailComponent} from "./job-detail/job-detail.component";
         MatLabel,
         ReactiveFormsModule,
         MatError,
-        NgIf,
         JobDetailComponent
     ],
     standalone: true,

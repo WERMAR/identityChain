@@ -8,6 +8,8 @@
         </div>
     </div>
     <div class="row justify-content-end">
-        <button mat-fab class="w-25" (click)="openDialog(selectedJob())">Jetzt bewerben</button>
+        <button mat-fab class="w-25" (click)="openDialog(selectedJob())"
+                [disabled]="disableApplyToJob">{{ !disableApplyToJob ? "Jetzt bewerben" : "Bereits beworben" }}
+        </button>
     </div>
 </div>

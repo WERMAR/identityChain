@@ -8,6 +8,7 @@ import {CertificateState} from "../../../enum/certificate-state.enum";
 import {MatAccordion, MatExpansionModule, MatExpansionPanel} from "@angular/material/expansion";
 import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
 import {ApplicationsDialogComponent} from "../applications-dialog/applications-dialog.component";
+import {MatTooltip} from "@angular/material/tooltip";
 
 @Component({
     selector: 'app-job-detail',
@@ -17,6 +18,7 @@ import {ApplicationsDialogComponent} from "../applications-dialog/applications-d
         MatIcon,
         MatFabButton,
         MatExpansionModule,
+        MatTooltip,
     ],
     standalone: true,
     templateUrl: './job-detail.component.html',
@@ -36,7 +38,7 @@ export class JobDetailComponent {
             certificates: element.certificates,
         }
         dialogConfig.minWidth = '1400px';
-        dialogConfig.minHeight = '800px';
+        dialogConfig.minHeight = '700px';
 
         this.dialog.open(ApplicationsDialogComponent, dialogConfig);
     }
