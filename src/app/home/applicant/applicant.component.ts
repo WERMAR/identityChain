@@ -7,7 +7,7 @@ import {Router} from "@angular/router";
 
 @Component({
     selector: 'app-applicant',
-    imports: [MatCardModule, MatFabButton, MatIconModule, MatLabel],
+    imports: [MatCardModule, MatFabButton, MatIconModule],
     standalone: true,
     templateUrl: './applicant.component.html',
     styleUrl: './applicant.component.css'

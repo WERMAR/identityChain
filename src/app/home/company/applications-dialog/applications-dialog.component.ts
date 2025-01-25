@@ -19,7 +19,7 @@ import {
 } from "@angular/material/table";
 import {MatIcon} from "@angular/material/icon";
 import {SafePipe} from "../../../pipes/safe.pipe";
-import {NgClass} from "@angular/common";
+import {DatePipe, NgClass} from "@angular/common";
 
 @Component({
     selector: 'app-applications-dialog',
@@ -34,12 +34,12 @@ import {NgClass} from "@angular/common";
         MatHeaderCell,
         MatHeaderRow,
         MatHeaderRowDef,
-        MatIcon,
         MatRow,
         MatRowDef,
         MatTableModule,
         SafePipe,
-        NgClass
+        NgClass,
+        DatePipe
     ],
     standalone: true,
     templateUrl: './applications-dialog.component.html',
@@ -47,7 +47,7 @@ import {NgClass} from "@angular/common";
 })
 export class ApplicationsDialogComponent {
 
-    displayedColumns: string[] = ['title', 'sender'];
+    displayedColumns: string[] = ['title', 'sender', 'created'];
     certificates: Certificate[];
     sender: string;
     selectedDocument: Certificate | undefined;

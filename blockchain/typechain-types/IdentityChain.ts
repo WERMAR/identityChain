@@ -53,25 +53,28 @@ export declare namespace IdentityChain {
   export type CertificateStruct = {
     certificateId: BigNumberish;
     title: string;
-    issuedBy: AddressLike;
+    issuer: AddressLike;
+    receiver: AddressLike;
     document: string;
-    issuedAt: BigNumberish;
+    created: BigNumberish;
     accepted: string;
   };
 
   export type CertificateStructOutput = [
     certificateId: bigint,
     title: string,
-    issuedBy: string,
+    issuer: string,
+    receiver: string,
     document: string,
-    issuedAt: bigint,
+    created: bigint,
     accepted: string
   ] & {
     certificateId: bigint;
     title: string;
-    issuedBy: string;
+    issuer: string;
+    receiver: string;
     document: string;
-    issuedAt: bigint;
+    created: bigint;
     accepted: string;
   };
 }

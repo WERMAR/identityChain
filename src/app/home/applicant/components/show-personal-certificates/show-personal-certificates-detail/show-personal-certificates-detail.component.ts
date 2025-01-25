@@ -31,14 +31,14 @@ export class ShowPersonalCertificatesDetailComponent {
         effect(() => {
             if (this.selectedCertificate()) {
                 this.form.controls['title'].patchValue(this.selectedCertificate()?.title);
-                this.form.controls['sender'].patchValue(this.selectedCertificate()?.issuedBy);
+                this.form.controls['sender'].patchValue(this.selectedCertificate()?.issuer);
                 this.form.controls['documentUrl'].patchValue(this.selectedCertificate()?.documentUrl);
             }
         });
         this.form = new FormGroup({
             title: new FormControl({value: this.selectedCertificate()?.title, disabled: true}),
             sender: new FormControl({
-                value: this.selectedCertificate()?.issuedBy,
+                value: this.selectedCertificate()?.issuer,
                 disabled: true
             }),
             documentUrl: new FormControl({

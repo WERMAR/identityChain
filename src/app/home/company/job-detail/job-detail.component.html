@@ -17,7 +17,11 @@
                     <table style="background-color: transparent" mat-table [dataSource]="currentJob()!.applications">
                         <ng-container matColumnDef="applicant">
                             <th mat-header-cell *matHeaderCellDef>Bewerber</th>
-                            <td mat-cell *matCellDef="let element"> {{ element.sender }}</td>
+                            <td mat-cell class="text-truncate" style="max-width:50px;"
+                                [matTooltip]="element.sender"
+                                matTooltipPosition="above"
+                                *matCellDef="let element"> {{ element.sender }}
+                            </td>
                         </ng-container>
                         <ng-container matColumnDef="docs">
                             <th mat-header-cell *matHeaderCellDef>Dokumente</th>

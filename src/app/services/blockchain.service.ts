@@ -53,9 +53,7 @@ export class BlockchainService {
         }
         try {
             const tx = await this._chain.createCertificate(certificate.receiver, certificate.title, certificate.documentUrl);
-            console.info("Transaction send", tx);
-            const r = await tx.wait();
-            console.log(r);
+            await tx.wait();
             this.toastService.successDialog('Certificate successfully created');
             return true;
         } catch (err) {
@@ -107,8 +105,7 @@ export class BlockchainService {
 
     createJob(title: string, description: string) {
         return this._chain?.createJob(title, description).then(async (tx) => {
-            console.log(tx);
-            const receipt = await tx.wait();
+            await tx.wait();
             this.fetchAllJobs();
             return Promise.resolve(true);
         }).catch((error) => {
@@ -139,8 +136,7 @@ export class BlockchainService {
                 createdBy: jobDto.createdBy as string,
                 applications: []
             };
-            const applications = await this.fetchAllApplications(jobDto.applications);
-            mappedObj.applications = applications;
+            mappedObj.applications = await this.fetchAllApplications(jobDto.applications);
             jobArr.push(mappedObj);
         });
         return jobArr;
@@ -226,8 +222,10 @@ export class BlockchainService {
         return {
             certificateId: certificateDto.certificateId,
             title: certificateDto.title,
-            issuedBy: certificateDto.issuedBy as string,
-            receiver: certificateDto.issuedAt.toString(),
+            issuer: certificateDto.issuer as string,
+            // TODO: Fix is Date - receiver not implemented yet
+            receiver: certificateDto.receiver as string,
+            created: new Date(Number(certificateDto.created) * 1000),
             documentUrl: certificateDto.document,
             //@ts-ignore
             accepted: CertificateState[certificateDto.accepted]

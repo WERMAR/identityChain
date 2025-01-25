@@ -9,7 +9,6 @@ import {Router, RouterLink, RouterLinkActive} from "@angular/router";
     selector: 'app-side-nav-list',
     imports: [
         MatList,
-        MatTooltip,
         RouterLink,
         MatListItem,
         RouterLinkActive

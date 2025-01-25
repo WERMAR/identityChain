@@ -15,7 +15,7 @@ import {BlockchainService} from "./services/blockchain.service";
 
 @Component({
     selector: 'app-root',
-    imports: [RouterOutlet, LoginMetamaskComponent, AuthComponent, RouterModule, MatFabButton, MatIcon, MatSidenav, MatSidenavContainer, MatSidenavContent, MatTooltip, SideNavListComponent],
+    imports: [RouterOutlet, LoginMetamaskComponent, RouterModule, MatFabButton, MatIcon, MatSidenav, MatSidenavContainer, MatSidenavContent, MatTooltip, SideNavListComponent],
     templateUrl: './app.component.html',
     standalone: true,
     styleUrl: './app.component.css'
