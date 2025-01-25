@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import {MatTabsModule} from "@angular/material/tabs";
-import {RegistrationMetamaskComponent} from "../../components/registration-metamask/registration-metamask.component";
+import {LoginMetamaskComponent} from "../../components/registration-metamask/login-metamask.component";
 
 @Component({
   selector: 'app-auth',
-  imports: [MatTabsModule, RegistrationMetamaskComponent],
+  imports: [MatTabsModule, LoginMetamaskComponent],
   standalone: true,
   templateUrl: './auth.component.html',
   styleUrl: './auth.component.css'

@@ -19,3 +19,11 @@ Configure custom chain:
 ## Run
 
 npx hardhat run ./scripts/\*.ts --network localhost
+
+
+## Reset Chain
+```
+$ npx hardhat clean
+$ npx hardhat console
+> await network.provider.request({method: "hardhat_reset", params: []});
+```

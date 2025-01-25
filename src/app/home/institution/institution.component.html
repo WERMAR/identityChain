@@ -1,47 +1,43 @@
 <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
 <div class="container mt-5">
-    <div class="row">
-      <!-- Erste Kachel -->
-      <div class="col-md-4">
-        <div class="card custom-height text-center">
-          <div class="card-body">
-            <p class="card-text" style="font-family:Roboto;font-size: 18px;">Zertifikate hochladen</p>
-            <i class="bi-file-earmark-arrow-up" style="font-size: 3rem; color: rgb(84, 86, 89);"></i> 
-          </div>
-          <div class="card-footer">
-            <form action="assets/zertificate-upload.html" method="get">
-              <button class="btn">Weiter</button>
-            </form>
-          </div>
+    <div class="row justify-content-center">
+        <!-- Erste Kachel -->
+        <div class="col-md-4">
+            <div class="card custom-height text-center">
+                <div class="card-body">
+                    <p class="card-text" style="font-family:Roboto;font-size: 18px;">Zertifikate hochladen</p>
+                    <i class="bi-file-earmark-arrow-up" style="font-size: 3rem; color: rgb(84, 86, 89);"></i>
+                </div>
+                <div class="card-footer">
+                    <button mat-fab class="w-100" (click)="onCreateCertificate()">Weiter</button>
+                </div>
+            </div>
         </div>
-      </div>
-  
-      <!-- Zweite Kachel -->
-      <div class="col-md-4">
-        <div class="card custom-height text-center">
-          <div class="card-body">
-            <p class="card-text" style="font-family:Roboto;font-size: 18px;">Zertifikate anzeigen</p>
-            <i class="bi-list-task" style="font-size: 3rem; color: rgb(84, 86, 89);"></i> 
-          </div>
-          <div class="card-footer">
-            <button mat-flat-button (click)="onclick()">Weiter</button>
-          </div>
+
+        <!-- Zweite Kachel -->
+        <div class="col-md-4">
+            <div class="card custom-height text-center">
+                <div class="card-body">
+                    <p class="card-text" style="font-family:Roboto;font-size: 18px;">Zertifikate anzeigen</p>
+                    <i class="bi-list-task" style="font-size: 3rem; color: rgb(84, 86, 89);"></i>
+                </div>
+                <div class="card-footer">
+                    <button mat-fab class="w-100" (click)="onShowCertificates()">Weiter</button>
+                </div>
+            </div>
         </div>
-      </div>
-  
-      <!-- Dritte Kachel -->
-      <div class="col-md-4">
-        <div class="card custom-height text-center">
-          <div class="card-body">
-            <p class="card-text" style="font-family:Roboto;font-size: 18px;">Statistiken</p>
-            <i class="bi-file-earmark-bar-graph" style="font-size: 3rem; color: rgb(84, 86, 89);"></i> 
-          </div>
-          <div class="card-footer">
-            <form action="assets/zertificate-statistics.html" method="get">
-              <button class="btn">Weiter</button>
-            </form>
-          </div>
+
+        <!-- Dritte Kachel -->
+        <div class="col-md-4">
+            <div class="card custom-height text-center">
+                <div class="card-body">
+                    <p class="card-text" style="font-family:Roboto;font-size: 18px;">Statistiken</p>
+                    <i class="bi-file-earmark-bar-graph" style="font-size: 3rem; color: rgb(84, 86, 89);"></i>
+                </div>
+                <div class="card-footer">
+                    <button mat-fab class="w-100">Weiter</button>
+                </div>
+            </div>
         </div>
-      </div>
     </div>
-  </div>
+</div>

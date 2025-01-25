@@ -5,36 +5,32 @@
     justify-content: center;
     height: 50vh; /* Nimmt die gesamte Höhe des Fensters ein */
     text-align: center;
-    background-color: #f9f9f9; /* Heller Hintergrund */
-    border: 1px solid #ccc; /* Rahmen für den Kasten */
     border-radius: 10px;
     padding: 20px;
     max-width: 400px;
     margin: 50px auto;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  }
-  
-  /* Styling für das Logo */
-  .metamasklogo {
+}
+
+/* Styling für das Logo */
+.metamasklogo {
     width: 100px;
     height: auto;
     margin-bottom: 20px;
-  }
-  
-  /* Styling für den Button */
-  button {
+}
+
+/* Styling für den Button */
+button {
     align-items: center;
     appearance: none;
     background-color: #00dddd;
     border-radius: 24px;
     border-style: none;
-    box-shadow: rgba(0, 0, 0, .2) 0 3px 5px -1px,rgba(0, 0, 0, .14) 0 6px 10px 0,rgba(0, 0, 0, .12) 0 1px 18px 0;
+    box-shadow: rgba(0, 0, 0, .2) 0 3px 5px -1px, rgba(0, 0, 0, .14) 0 6px 10px 0, rgba(0, 0, 0, .12) 0 1px 18px 0;
     box-sizing: border-box;
     color: #3c4043;
-    cursor: pointer;
     display: inline-flex;
     fill: currentcolor;
-    font-family: "Google Sans",Roboto,Arial,sans-serif;
+    font-family: "Google Sans", Roboto, Arial, sans-serif;
     font-size: 14px;
     font-weight: 500;
     height: 48px;
@@ -47,27 +43,28 @@
     position: relative;
     text-align: center;
     text-transform: none;
-    transition: box-shadow 280ms cubic-bezier(.4, 0, .2, 1),opacity 15ms linear 30ms,transform 270ms cubic-bezier(0, 0, .2, 1) 0ms;
+    transition: box-shadow 280ms cubic-bezier(.4, 0, .2, 1), opacity 15ms linear 30ms, transform 270ms cubic-bezier(0, 0, .2, 1) 0ms;
     user-select: none;
     -webkit-user-select: none;
     touch-action: manipulation;
     width: auto;
-    will-change: transform,opacity;
+    will-change: transform, opacity;
     z-index: 0;
-    }
+}
 
-  button:hover {
-    background-color: #00dddd;
-    color: #f9f9f9;
-  }
-  
-  /* Styling für die Wallet-Info */
-  .account-info {
+button:hover {
+    background-color: #212121;
+    color: #00dddd;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Styling für die Wallet-Info */
+.account-info {
     margin-top: 20px;
     font-size: 14px;
     color: #333;
     font-weight: bold;
-  }
+}
 
 
   

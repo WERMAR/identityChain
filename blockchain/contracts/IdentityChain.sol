@@ -18,6 +18,7 @@ contract IdentityChain {
     struct Job {
         uint jobId;
         string title;
+        string description;
         address createdBy;
         uint[] applications;
     }
@@ -28,10 +29,11 @@ contract IdentityChain {
     mapping(address => uint[]) private issued;
     mapping(uint => Job) private jobStore;
     uint private jobCount = 0;
+    uint[] private _jobIds;
     mapping(address => uint[]) private businesses;
+    mapping(address => uint[]) private personalAppliedJob;
     mapping(uint => Application) private applicationStore;
     uint private applicationCount = 0;
-
 
     function ping() external pure returns (string memory) {
         return "Pong";
@@ -63,7 +65,7 @@ contract IdentityChain {
         return getCertificatesByArray(users[msg.sender]);
     }
 
-    function getIssuedCertificates() private view returns (Certificate[] memory) {
+    function getIssuedCertificates() public view returns (Certificate[] memory) {
         return getCertificatesByArray(issued[msg.sender]);
     }
 
@@ -73,7 +75,7 @@ contract IdentityChain {
 
     function getCertificatesByArray(uint[] memory certificateIds) private view returns (Certificate[] memory) {
         Certificate[] memory foundCertificates = new Certificate[](certificateIds.length);
-        for (uint i = 0; i<certificateIds.length; i++) {
+        for (uint i = 0; i < certificateIds.length; i++) {
             foundCertificates[i] = certificateStore[certificateIds[i]];
         }
         return foundCertificates;
@@ -89,25 +91,27 @@ contract IdentityChain {
         certificate.accepted = "DENIED";
     }
 
-    function createJob(string memory title) public {
+    function createJob(string memory title, string memory description) public {
         jobCount++;
         Job memory newJob = Job({
             jobId: jobCount,
             title: title,
+            description: description,
             createdBy: msg.sender,
             applications: new uint[](0)
         });
         jobStore[jobCount] = newJob;
+        _jobIds.push(jobCount); // Store the job ID
         businesses[msg.sender].push(jobCount);
     }
 
-    function getJobById (uint jobId) private view returns (Job storage) {
+    function getJobById(uint jobId) private view returns (Job storage) {
         return jobStore[jobId];
     }
 
-    function getJobsByArray (uint[] memory jobIds) private view returns (Job[] memory) {
+    function getJobsByArray(uint[] memory jobIds) private view returns (Job[] memory) {
         Job[] memory foundJobs = new Job[](jobIds.length);
-        for (uint i = 0; i<jobIds.length; i++) {
+        for (uint i = 0; i < jobIds.length; i++) {
             foundJobs[i] = jobStore[jobIds[i]];
         }
         return foundJobs;
@@ -115,20 +119,25 @@ contract IdentityChain {
 
     function getAllJobs() public view returns (Job[] memory) {
         Job[] memory allJobs = new Job[](jobCount);
-        for (uint i = 0; i<jobCount; i++) {
-            allJobs[i] = jobStore[i];
+        for (uint i = 0; i < jobCount; i++) {
+            allJobs[i] = jobStore[_jobIds[i]];
         }
         return allJobs;
     }
 
-    function getMyJobs() public view returns (Job[] memory) {
-        return getJobsByArray(businesses[msg.sender]);
+    function getMyJobs(bool _forCompany) public view returns (Job[] memory) {
+        if (_forCompany) {
+            return getJobsByArray(businesses[msg.sender]);
+        } else {
+            return getJobsByArray(personalAppliedJob[msg.sender]);
+        }
     }
 
-    function getApplicationById (uint applicationId) public view returns (Application memory) {
+    function getApplicationById(uint applicationId) public view returns (Application memory) {
         return applicationStore[applicationId];
     }
 
+    // TODO: Fix issue with duplicate applications per Job from same User
     function applyToJob(uint jobId, uint[] memory certificateIds) public {
         applicationCount++;
         Job storage job = getJobById(jobId);
@@ -137,5 +146,6 @@ contract IdentityChain {
         });
         applicationStore[applicationCount] = newApplication;
         job.applications.push(applicationCount);
+        personalAppliedJob[msg.sender].push(jobId);
     }
 }

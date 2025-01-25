@@ -1,0 +1,72 @@
+<div class="ps-3 row h-100 w-100 overflow-hidden">
+    <div class="p-2 h-100 col-xl-4 col-lg-4 col-md-12 col-sm-12 col-xs-12">
+        <mat-card class="h-100">
+            <mat-card-content class="h-100">
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-label>Filter nach Status:</mat-label>
+                    </mat-expansion-panel-header>
+                    <div class="row">
+                        <mat-checkbox class="col-8" (change)="onChangeAll($event)"
+                                      [checked]="pendingChecked && acceptedChecked && rejectedChecked">Alles auswählen
+                        </mat-checkbox>
+                    </div>
+                    <hr class="m-0">
+                    <div class="row justify-content-end">
+                        <mat-checkbox class="col-4" [checked]="pendingChecked" (change)="onChangePending($event)">Pending</mat-checkbox>
+                        <mat-checkbox class="col-4" [checked]="acceptedChecked" (change)="onChangeAccepted($event)">Accepted</mat-checkbox>
+                        <mat-checkbox class="col-4" [checked]="rejectedChecked" (change)="onChangeRejected($event)">Rejected</mat-checkbox>
+                    </div>
+                </mat-expansion-panel>
+                <hr>
+                <mat-selection-list class="h-100 scrollbar" style="max-width: 100%;">
+                    @for (certificate of filteredCertificates; track certificate.certificateId) {
+                        <mat-list-item class="item" (click)="onSelect(certificate)"
+                                       [ngClass]="selectedCertificate?.certificateId === certificate.certificateId? 'selected': ''"
+                                       role="listitem">
+                            <div class="row">
+                                <div class="col-9">{{ certificate.title }}</div>
+                                <div class="col-3">
+                                    @switch (certificate?.accepted) {
+                                        @case (CertificateState.PENDING) {
+                                            <mat-chip class="pending" style="max-width:97px">Pending</mat-chip>
+                                        }
+                                        @case (CertificateState.ACCEPTED) {
+                                            <mat-chip class="accepted" style="max-width:97px">Accepted</mat-chip>
+                                        }
+                                        @case (CertificateState.REJECTED || CertificateState.DENIED) {
+                                            <mat-chip class="rejected" style="max-width:97px">Rejected</mat-chip>
+                                        }
+                                    }
+                                </div>
+                            </div>
+                        </mat-list-item>
+                        <hr class="mt-1 mb-1"/>
+                    }
+                </mat-selection-list>
+            </mat-card-content>
+        </mat-card>
+    </div>
+    <div class="p-2 col-xl-8 col-lg-8 col-md-12 col-sm-12 col-xs-12 h-100">
+        <mat-card class="h-100 w-100">
+            <mat-card-content>
+                <app-show-personal-certificates-detail class="h-100"
+                                                       [selectedCertificate]="selectedCertificate"></app-show-personal-certificates-detail>
+
+                @if (selectedCertificate?.accepted === CertificateState.PENDING) {
+                    <div class="row align-items-center">
+                        <div class="col-4">
+                            <h4 class="m-0">Dokument annehmen?</h4>
+                        </div>
+                        <div class="col-4 ">
+                            <button mat-fab class="w-100 accept-btn" (click)="onAcceptCertificate()">Annehmen</button>
+                        </div>
+                        <div class="col-4 ">
+                            <button mat-fab class="w-100 reject-btn" (click)="onRejectCertificate()">Ablehnen</button>
+                        </div>
+                    </div>
+                }
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>

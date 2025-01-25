@@ -1,1 +1,31 @@
-<p>Zertifikate verwalten, Bewerbungsportal?,Bewerbung erstellen</p>
+<link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <!-- Erste Kachel -->
+        <div class="col-md-4">
+            <div class="card custom-height text-center">
+                <div class="card-body">
+                    <p class="card-text" style="font-family:Roboto;font-size: 18px;">Bewerbungsportal</p>
+                    <i class="bi-globe" style="font-size: 3rem; color: rgb(84, 86, 89);"></i>
+                </div>
+                <div class="card-footer">
+                    <button mat-fab class="w-100" (click)="onShowPortal()">Weiter</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zweite Kachel -->
+        <div class="col-md-4">
+            <div class="card custom-height text-center">
+                <div class="card-body">
+                    <p class="card-text" style="font-family:Roboto;font-size: 18px;">Zertifikate anzeigen</p>
+                    <i class="bi-list-task" style="font-size: 3rem; color: rgb(84, 86, 89);"></i>
+                </div>
+                <div class="card-footer">
+                    <button mat-fab class="w-100" (click)="onShowCertificates()">Weiter</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

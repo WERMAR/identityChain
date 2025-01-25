@@ -1,0 +1,7 @@
+.item {
+    border-radius: 100px;
+}
+
+.active-link-item {
+    background-color: #004F4F !important; /* Note: You could also use a custom theme */
+}
